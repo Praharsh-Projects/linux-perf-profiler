@@ -1,0 +1,60 @@
+name: Perf Profiling CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential linux-tools-common linux-tools-generic
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run tests
+        run: PYTHONPATH=. pytest -q
+
+      - name: Collect perf (mock for CI stability)
+        run: |
+          PERF_MODE=mock scripts/run_perf.sh
+
+      - name: Generate report
+        run: |
+          python -m profiler.report --raw-dir reports/raw --baseline baselines/baseline.json --output reports/latest_report.md
+
+      - name: Commit generated report
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add reports/latest_report.md reports/figures/*.png reports/parsed_metrics.csv || true
+          git diff --staged --quiet || git commit -m "chore: update perf report"
+          git push
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: perf-report
+          path: |
+            reports/latest_report.md
+            reports/figures/*.png
+            reports/parsed_metrics.csv

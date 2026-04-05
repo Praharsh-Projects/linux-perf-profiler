@@ -1,0 +1,25 @@
+{
+  "workloads": {
+    "matrix_multiply": {
+      "ipc": 2.5,
+      "cache_miss_rate": 0.05,
+      "branch_miss_rate": 0.0167,
+      "l1_miss_rate": 0.05,
+      "cycles": 1000000000.0
+    },
+    "memory_bandwidth": {
+      "ipc": 0.846,
+      "cache_miss_rate": 0.6875,
+      "branch_miss_rate": 0.0455,
+      "l1_miss_rate": 0.357,
+      "cycles": 1300000000.0
+    },
+    "branch_stress": {
+      "ipc": 1.095,
+      "cache_miss_rate": 0.1389,
+      "branch_miss_rate": 0.3387,
+      "l1_miss_rate": 0.28,
+      "cycles": 1050000000.0
+    }
+  }
+}

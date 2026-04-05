@@ -1,0 +1,4 @@
+workload,cycles,instructions,cache-misses,cache-references,branch-misses,branches,L1-dcache-loads,L1-dcache-load-misses,ipc,cache_miss_rate,branch_miss_rate,l1_miss_rate,bottleneck,summary
+branch_stress,1050000000.0,1150000000.0,25000000.0,180000000.0,105000000.0,310000000.0,250000000.0,70000000.0,1.0952380952380953,0.1388888888888889,0.3387096774193548,0.28,branch-bound,High branch miss rate (33.9%) with low IPC (1.10) suggests branch predictor pressure.
+matrix_multiply,1000000000.0,2500000000.0,8000000.0,160000000.0,2000000.0,120000000.0,200000000.0,10000000.0,2.5,0.05,0.016666666666666666,0.05,compute-bound,High IPC (2.50) and low miss rates indicate efficient compute throughput.
+memory_bandwidth,1300000000.0,1100000000.0,220000000.0,320000000.0,5000000.0,110000000.0,420000000.0,150000000.0,0.8461538461538461,0.6875,0.045454545454545456,0.35714285714285715,memory-bound,"High cache miss behaviour (LLC 68.8%, L1 35.7%) with low IPC (0.85)."
